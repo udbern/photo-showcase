@@ -1,26 +1,152 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+    --background: 45 20% 96%;
+    --foreground: 30 10% 15%;
+
+    --card: 45 25% 98%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 45 25% 98%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 30 15% 35%;
+    --primary-foreground: 45 20% 96%;
+
+    --secondary: 40 15% 92%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 40 10% 88%;
+    --muted-foreground: 30 8% 50%;
+
+    --accent: 35 25% 55%;
+    --accent-foreground: 45 20% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 10% 85%;
+    --input: 40 10% 85%;
+    --ring: 30 15% 35%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --hero-overlay: linear-gradient(180deg, hsla(45, 20%, 96%, 0.1) 0%, hsla(45, 20%, 96%, 0.85) 100%);
+    --image-hover-overlay: hsla(45, 20%, 96%, 0.3);
+    --glow-soft: 0 20px 60px hsla(30, 15%, 35%, 0.08);
+    --shadow-soft: 0 4px 20px hsla(30, 15%, 35%, 0.06);
+  }
+
+.dark {
+    --background: 30 10% 8%;
+    --foreground: 45 15% 92%;
+
+    --card: 30 10% 10%;
+    --card-foreground: 45 15% 92%;
+
+    --popover: 30 10% 10%;
+    --popover-foreground: 45 15% 92%;
+
+    --primary: 35 20% 70%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 10% 14%;
+    --secondary-foreground: 45 15% 92%;
+
+    --muted: 30 8% 18%;
+    --muted-foreground: 40 10% 55%;
+
+    --accent: 35 25% 60%;
+    --accent-foreground: 30 10% 8%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 35 20% 70%;
+
+    --hero-overlay: linear-gradient(180deg, hsla(30, 10%, 8%, 0.2) 0%, hsla(30, 10%, 8%, 0.9) 100%);
+    --image-hover-overlay: hsla(30, 10%, 8%, 0.4);
+    --glow-soft: 0 20px 60px hsla(35, 25%, 60%, 0.1);
+    --shadow-soft: 0 4px 20px hsla(0, 0%, 0%, 0.2);
+  }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .image-fade {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
 }
